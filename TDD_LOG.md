@@ -5,7 +5,7 @@ Mức AI: AI-0 khi viết test cốt lõi, chạy cho đỏ, đọc diff và com
 Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòng Test 1 đến Task 3 là bản mẫu của người soạn (mã ở commit Task do người soạn viết thay agent). Bài 8 chỉ điền mục 4.
 
 - Họ tên: ...
-- Lớp: ...
+- Lớp: CNTT4
 - Antigravity IDE (bản, nếu xem được ở mục giới thiệu của IDE; không thấy thì ghi "không thấy"): không dùng ở ba vòng dựng sẵn
 - Mô hình agent đang chọn trong ô nhập của agent: không dùng ở ba vòng dựng sẵn
 
@@ -54,4 +54,8 @@ Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòn
 
 | Tên test biên | Tiêu chí hoặc câu của spec | Bản sai cố ý bắt được (chép từ `node ../check.mjs advanced todo-api`) |
 |---|---|---|
-| ... | ... | ... |
+| parseTaskFilter: due_to là ngày không có thật là lỗi (tiêu chí 15) | Tiêu chí 15 (ngày không có thật ở cả due_to) | ngày chỉ kiểm dạng YYYY-MM-DD, nhận cả ngày không có thật; chỉ kiểm ngày của due_from, bỏ qua due_to |
+| parseTaskFilter và filterTasks: khoảng hạn một ngày hợp lệ, trả đúng việc ngày đó (tiêu chí 11, 16) | Tiêu chí 11, 16 (khoảng hạn tính cả hai đầu, due_from bằng due_to không phải ngược) | khoảng hạn một ngày (due_from bằng due_to) bị coi là ngược; nhiều bộ lọc chỉ cần thỏa một; lọc theo hạn giữ cả việc chưa có hạn; due_from không tính ngày đầu; due_to không tính ngày cuối |
+| parseTaskFilter: assignee_id=0 là lỗi (tiêu chí 14) | Tiêu chí 14 (assignee_id phải là số nguyên dương) | assignee_id nhận số 0 |
+| parseTaskFilter và filterTasks: người phụ trách không có trong nhóm trả mảng rỗng, không lỗi (tiêu chí 13) | Tiêu chí 13 (assignee_id không có trong nhóm trả [], không báo lỗi) | assignee_id không có trong nhóm báo lỗi thay vì trả mảng rỗng; nhiều bộ lọc chỉ cần thỏa một |
+| filterTasks: ô tìm chỉ có dấu cách trả đủ sáu việc (tiêu chí 5, 6) | Tiêu chí 5, 6 (bỏ khoảng trắng thừa; ô tìm rỗng trả đủ 6 việc) | không bỏ khoảng trắng nào (ô tìm chỉ có dấu cách không còn là rỗng) |
